@@ -241,7 +241,7 @@ When region is active, inserted directive wraps region."
           (goto-char end)
           (insert (format "{end_of_%s}\n" directive))
           (goto-char start)
-          (insert (format "{start_of_%s}" directive)))
+          (insert (format "{start_of_%s}\n" directive)))
       (insert (format "{start_of_%s}\n\n{end_of_%s}\n" directive directive))
       (search-backward "\n" nil nil 2))))
 
