@@ -36,6 +36,8 @@ whitespace, and capitalizing chords.
 * `C-c %`    : Replace the chord at point with another normalized chord.
 * `C-M-n`    : Move chord at point forward PREFIX chars.
 * `C-M-p`    : Move chord at point backward PREFIX chars.
+* `C-c C-m` : Save/insert list of chords in buffer or active region.
+  Useful for inserting multiple verses with the same chord progression.
 * `C-c C-a`  : Replace buffer or active region with ChordPro format.
 * `C-c C-c`  : Export ChordPro file to PDF.
 
@@ -118,7 +120,8 @@ changes:
 
 ### 2.7.0-pre
 
-Nothing yet...
+- Add `chordpro-chord-list` (bound by default to `C-c C-m`),
+  `chordpro-chord-list-save`, and `chordpro-chord-list-yank`.  Thanks to Johan Vromans for the suggestion.
 
 ### 2.6.0 [2025-04-10]
 

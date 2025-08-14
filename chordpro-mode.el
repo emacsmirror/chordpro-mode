@@ -143,8 +143,8 @@ Uses `completing-read'."
       (save-match-data
         (goto-char (point-min))
         (while (re-search-forward chordpro-chord-regexp nil t)
-          (cl-pushnew (match-string 1) chords))))
-    (sort chords #'string<)))
+          (push (match-string 1) chords))))
+    (nreverse chords)))
 
 (defun chordpro-choose-replace-current-chord ()
   "Replace the current chord.
@@ -208,6 +208,63 @@ Uses `completing-read' to select among chords in current buffer."
   "Move the current chord backward N characters."
   (interactive "*p")
   (chordpro-move-chord (- n)))
+
+;;;;; Chord List
+
+(cl-defstruct (chordpro-chord-list (:constructor chordpro-chord-list-create)
+                                   (:copier nil))
+  "List of chords saved and current position in the list."
+  (chords nil :documentation "List of chords.")
+  (pos 0 :documentation "Position in the list."))
+
+(defvar-local chordpro-chord-list nil "Type `chordpro-chord-list' object.")
+
+(defun chordpro-chord-list-save ()
+  "Save the list of chords in the active region.
+Chords are saved in buffer-local variable `chordpro-chord-list'.
+If no active region, save the list of chords from whole buffer."
+  (interactive)
+  (let ((chords (if (use-region-p)
+                    (with-restriction (use-region-beginning) (use-region-end)
+                      (chordpro-buffer-chord-list))
+                  (chordpro-buffer-chord-list))))
+    (unless chords
+      (user-error (substitute-command-keys "ChordPro: No chords found")))
+    (setq-local chordpro-chord-list
+                (chordpro-chord-list-create :chords chords :pos 0))))
+
+(defun chordpro-chord-list-yank (arg)
+  "Insert the next chord from the list of saved chords.
+With numeric prefix ARG 0, reset the position of the list and
+insert the first chord."
+  (interactive "p")
+  (unless (and (chordpro-chord-list-p chordpro-chord-list)
+               (chordpro-chord-list-chords chordpro-chord-list))
+    (user-error (substitute-command-keys
+                 "ChordPro: No chords saved.  Try \\[universal-argument] \\[chordpro-chord-list]")))
+  (pcase-let* (((cl-struct chordpro-chord-list chords pos) chordpro-chord-list)
+               (current-chord (or (equal 0 arg)  ; Skip call to `nth'
+                                  (nth pos chords))))
+    (when (or (equal 0 arg) (not current-chord))
+      (setf (chordpro-chord-list-pos chordpro-chord-list) 0)
+      (setf current-chord (nth 0 chords)))
+    (chordpro--insert-chord current-chord)
+    (cl-incf (chordpro-chord-list-pos chordpro-chord-list))))
+
+(defun chordpro-chord-list (arg)
+  "Insert the next chord from the list of saved chords.
+With ARG or universal prefix argument \\[universal-argument],
+save the list of chords in the active region in buffer-local
+variable `chordpro-chord-list'.  If no active region, save the
+list of chords in the entire buffer.
+
+With numeric prefix ARG 0, reset the position of the list and
+insert the first chord."
+  (interactive "p")
+  (pcase arg
+    (1 (chordpro-chord-list-yank nil))
+    (0 (chordpro-chord-list-yank 0))
+    (_ (chordpro-chords-list-save))))
 
 ;;;;; Inserting directives
 
@@ -336,6 +393,7 @@ external command."
   "C-c %"    #'chordpro-choose-replace-current-chord
   "C-M-n"    #'chordpro-move-chord
   "C-M-p"    #'chordpro-move-chord-backward
+  "C-c C-m"  #'chordpro-chord-list
   "C-c C-a"  #'chordpro-a2crd
   "C-c C-c"  #'chordpro-export)
 
