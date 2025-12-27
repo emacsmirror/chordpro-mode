@@ -75,6 +75,12 @@
 `chordpro-insert-environment-directive'."
   :type '(repeat string))
 
+(defcustom chordpro-config nil
+  "ChordPro configuration preset or file path.
+Can be a predefined config name (e.g., \"modern3\") or a path to a
+config file. When set, the --config flag is added to the export command."
+  :type '(choice (const nil) string))
+
 ;;;; Internal variables
 
 (defvar chordpro-chord-regexp
@@ -362,7 +368,11 @@ external command."
                (not (y-or-n-p "ChordPro: Buffer modified. Export from file on disk?")))
     (let* ((input (shell-quote-argument (buffer-file-name)))
            (output (file-name-with-extension input "pdf"))
-           (default-switches (concat "--output=" output " " input))
+           (default-switches (concat (when chordpro-config
+                                    (concat "--config="
+                                            (shell-quote-argument chordpro-config)
+                                            " "))
+                                  "--output=" output " " input))
            (switches (split-string-shell-command
                       (if arg
                           (read-string "ChordPro switches: " default-switches)
