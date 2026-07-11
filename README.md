@@ -125,6 +125,10 @@ changes:
 
 ## Changelog
 
+### 2.8.0-pre
+
+Nothing yet...
+
 ### 2.7.0 [2026-07-11]
 
 - Add `chordpro-export-default-switches` customization option.  Thanks
