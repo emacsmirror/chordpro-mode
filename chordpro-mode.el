@@ -103,6 +103,13 @@ The following format specs are expanded before use:
      ("\\({\\(composer\\|artist\\|album\\|capo\\|key\\|time\\|tempo\\)[^}\n]*}\\)" . font-lock-keyword-face)
      ("\\({[^}\n]*}\\)" . font-lock-variable-name-face))))
 
+(defconst chordpro--environment-directive-regexp
+  (rx bol "{"
+      (group (or "start_of_" "so" "end_of_" "eo"))
+      (group (minimal-match (1+ nonl)))
+      (or ":" "}" " "))
+  "Regexp matching a ChordPro environment start/end directive.")
+
 ;;;; Functions
 
 (defun chordpro--insert-chord (chord)
@@ -316,27 +323,40 @@ When region is active, inserted directive wraps region."
       (insert (format "{start_of_%s}\n\n{end_of_%s}\n" directive directive))
       (search-backward "\n" nil nil 2))))
 
+(defun chordpro--previous-unclosed-environment-directive ()
+  "Return the nearest unmatched environment start directive before point.
+The return value is a cons cell of the form (OPENING . NAME), for
+example (\"start_of_\" . \"chorus\")."
+  (let ((depth 0)
+        found)
+    (save-excursion
+      (while (and (not found)
+                  (search-backward-regexp
+                   chordpro--environment-directive-regexp nil t))
+        (let ((kind (match-string-no-properties 1))
+              (name (match-string-no-properties 2)))
+          (if (member kind '("end_of_" "eo"))
+              (cl-incf depth)
+            (if (zerop depth)
+                (setq found (cons kind name))
+              (cl-decf depth))))))
+    found))
+
 (defun chordpro-close-environment-directive ()
   "Close currently open environment directive."
   (interactive)
-  (condition-case err
-      (save-excursion
-        (search-backward-regexp
-         (rx bol "{"
-             (group (or "start_of_" "so" "end_of_" "eo"))
-             (group (minimal-match (1+ nonl)))
-             (or ":" "}" " "))))
-    (search-failed (user-error "Chordpro: Not inside environment directive")))
-  (unless (= (pos-bol) (point))
-    (insert "\n"))
-  (insert "{"
-          (pcase (match-string 1)
-            ("start_of_" "end_of_")
-            ("so" "eo")
-            ((or "end_of_" "eo")
-             (user-error "Chordpro: Not inside environment directive")))
-          (match-string 2)
-          "}\n"))
+  (pcase-let ((`(,kind . ,name)
+               (or (chordpro--previous-unclosed-environment-directive)
+                   (user-error "Chordpro: Not inside environment directive"))))
+    (unless (= (pos-bol) (point))
+      (insert "\n"))
+    (insert "{"
+            (pcase kind
+              ("start_of_" "end_of_")
+              ("so" "eo"))
+            name
+            "}\n")))
+
 
 ;;;; ChordPro integration
 

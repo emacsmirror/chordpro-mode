@@ -131,6 +131,8 @@ changes:
   to Laurie Savage for the suggestion.
 - Add `chordpro-chord-list` (bound by default to `C-c C-m`),
   `chordpro-chord-list-save`, and `chordpro-chord-list-yank`.  Thanks to Johan Vromans for the suggestion.
+- Fix `chordpro-close-environment-directive` so it works with nested
+  environment directives. Thanks to Johan Vromans for the suggestion.
 - Fix `chordpro-environment-directives` when used noninteractively.
 - Fix bug in `chordpro-a2crd` which led to unexpected results when
   combining prefix argument with selecting a region.
