@@ -125,7 +125,7 @@ changes:
 
 ## Changelog
 
-### 2.7.0-pre
+### 2.7.0 [2026-07-11]
 
 - Add `chordpro-export-default-switches` customization option.  Thanks
   to Laurie Savage for the suggestion.
