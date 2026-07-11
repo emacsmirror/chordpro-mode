@@ -136,11 +136,11 @@ changes:
 - Fix `chordpro-environment-directives` when used noninteractively.
 - Fix bug in `chordpro-a2crd` which led to unexpected results when
   combining prefix argument with selecting a region.
-- Added `test/chordpro-mode-test.el` with test for `chordpro-a2crd` bug.
 - Fix `chordpro-chord-regexp` and `chordpro-font-lock-defaults` so
   they don't match across line boundaries.
 - Fix `chordpro-move-chord` so that moving a chord no longer affects
   kill ring.
+- Added `test/chordpro-mode-test.el` with tests.
 
 ### 2.6.0 [2025-04-10]
 
