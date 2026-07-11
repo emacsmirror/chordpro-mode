@@ -211,9 +211,9 @@ Uses `completing-read' to select among chords in current buffer."
           (atomic-change-group
             ;; Use `atomic-change-group' in case `forward-char' attempts
             ;; to place point before `point-min' or after `point-max'.
-            (kill-region start end)
-            (forward-char n)
-            (yank)
+            (let ((text (delete-and-extract-region start end)))
+              (forward-char n)
+              (insert text))
             (backward-char offset))
         (error (goto-char orig)
                (error "Unable to move chord"))))))

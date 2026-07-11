@@ -137,6 +137,8 @@ changes:
 - Added `test/chordpro-mode-test.el` with test for `chordpro-a2crd` bug.
 - Fix `chordpro-chord-regexp` and `chordpro-font-lock-defaults` so
   they don't match across line boundaries.
+- Fix `chordpro-move-chord` so that moving a chord no longer affects
+  kill ring.
 
 ### 2.6.0 [2025-04-10]
 
