@@ -355,14 +355,18 @@ In non-interactive use, START and END must be point markers (not
 numbers) when FLUSH-EMPTY-LINES is non-nil, since `flush-lines'
 will change the region boundaries."
   (interactive
-   (let ((start (if (use-region-p) (region-beginning) (point-min-marker)))
-         (end (if (use-region-p) (region-end) (point-max-marker))))
+   (let ((start (copy-marker (or (use-region-beginning) (point-min-marker))))
+         (end (copy-marker (or (use-region-end) (point-max-marker)) t)))
      (list start end current-prefix-arg)))
-  (when flush-empty-lines
-    (goto-char start)
-    (flush-lines "^$" start end))
-  (shell-command-on-region start end
-			   "chordpro --a2crd --fragment -- -" 'insert t))
+  (unwind-protect
+      (progn
+        (when flush-empty-lines
+          (goto-char start)
+          (flush-lines "^$" start end))
+        (shell-command-on-region
+         start end "chordpro --a2crd --fragment -- -" t t))
+    (when (markerp start) (set-marker start nil))
+    (when (markerp end) (set-marker end nil))))
 
 ;;;###autoload
 (defun chordpro-export (&optional arg)
