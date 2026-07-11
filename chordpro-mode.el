@@ -189,7 +189,7 @@ Uses `completing-read' to select among chords in current buffer."
 (defun chordpro-move-chord (n)
   "Move the current chord forward N characters."
   (interactive "*p")
-  (when-let (bounds (bounds-of-thing-at-point 'chordpro-chord))
+  (when-let ((bounds (bounds-of-thing-at-point 'chordpro-chord)))
     (pcase-let* ((`(,start . ,end) bounds)
                  (orig (point))
                  (offset (- end orig)))
