@@ -44,3 +44,31 @@ caused text after the original region to be included."
       ;; Most importantly, the shell command should receive only the adjusted
       ;; original region, not text after it such as \"p\" from \"post\".
       (should (equal captured-region "A\nB\n")))))
+
+(ert-deftest chordpro-close-environment-directive-skips-closed-inner-environment ()
+  "`chordpro-close-environment-directive' should close the outer open block.
+
+This catches the bug where the command searched backward only to the
+nearest environment directive.  If that directive was an already-closed
+inner block's `{end_of_...}', the command incorrectly errored instead of
+closing the surrounding still-open environment."
+  (with-temp-buffer
+    (insert "{start_of_verse}\n"
+            "Verse line\n"
+            "{start_of_chorus}\n"
+            "Chorus line\n"
+            "{end_of_chorus}\n"
+            "Back to verse")
+    (goto-char (point-max))
+
+    (chordpro-close-environment-directive)
+
+    (should
+     (equal (buffer-string)
+            "{start_of_verse}\n"
+            "Verse line\n"
+            "{start_of_chorus}\n"
+            "Chorus line\n"
+            "{end_of_chorus}\n"
+            "Back to verse\n"
+            "{end_of_verse}\n"))))
