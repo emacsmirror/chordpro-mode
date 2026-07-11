@@ -96,12 +96,12 @@ The following format specs are expanded before use:
   "Regexp for matching a chord without regard for the point.")
 
 (defvar chordpro-font-lock-defaults
-  '((("\\(\\[[^]]*\\]\\)" . font-lock-string-face)
+  '((("\\(\\[[^][\n]*\\]\\)" . font-lock-string-face)
      ("^\\(#.*\\)" . font-lock-comment-face)
-     ("\\({subtitle[^}]*}\\)" . font-lock-type-face)
-     ("\\({title[^}]*}\\)" . font-lock-keyword-face)
-     ("\\({\\(composer\\|artist\\|album\\|capo\\|key\\|time\\|tempo\\)[^}]*}\\)" . font-lock-keyword-face)
-     ("\\({[^}]*}\\)" . font-lock-variable-name-face))))
+     ("\\({subtitle[^}\n]*}\\)" . font-lock-type-face)
+     ("\\({title[^}\n]*}\\)" . font-lock-keyword-face)
+     ("\\({\\(composer\\|artist\\|album\\|capo\\|key\\|time\\|tempo\\)[^}\n]*}\\)" . font-lock-keyword-face)
+     ("\\({[^}\n]*}\\)" . font-lock-variable-name-face))))
 
 ;;;; Functions
 
