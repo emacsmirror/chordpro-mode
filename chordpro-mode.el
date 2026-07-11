@@ -92,7 +92,7 @@ The following format specs are expanded before use:
 ;;;; Internal variables
 
 (defvar chordpro-chord-regexp
-  "\\[\\([^][]*\\)\\]"
+  "\\[\\([^][\n]*\\)\\]"
   "Regexp for matching a chord without regard for the point.")
 
 (defvar chordpro-font-lock-defaults
