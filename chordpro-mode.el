@@ -75,6 +75,20 @@
 `chordpro-insert-environment-directive'."
   :type '(repeat string))
 
+(defcustom chordpro-export-default-switches "%i --output=%o"
+  "Default switches used by `chordpro-export'.
+
+This string is used directly when exporting without a prefix
+argument, and as the initial minibuffer contents when exporting
+with a prefix argument.
+
+The following format specs are expanded before use:
+
+  %i  input ChordPro file name, shell-quoted
+  %o  output PDF file name, shell-quoted"
+  :type 'string
+  :safe #'stringp)
+
 ;;;; Internal variables
 
 (defvar chordpro-chord-regexp
@@ -360,9 +374,12 @@ external command."
     (user-error "ChordPro: Save buffer to file before exporting"))
   (unless (and (buffer-modified-p)
                (not (y-or-n-p "ChordPro: Buffer modified. Export from file on disk?")))
-    (let* ((input (shell-quote-argument (buffer-file-name)))
+    (let* ((input (buffer-file-name))
            (output (file-name-with-extension input "pdf"))
-           (default-switches (concat "--output=" output " " input))
+           (default-switches
+            (format-spec chordpro-export-default-switches
+                         `((?i . ,(shell-quote-argument input))
+                           (?o . ,(shell-quote-argument output)))))
            (switches (split-string-shell-command
                       (if arg
                           (read-string "ChordPro switches: " default-switches)

@@ -88,6 +88,13 @@ instructions](https://www.chordpro.org/chordpro/ChordPro-Installation.html)),
 The ChordPro buffer must be visiting a file on disk in order for this
 function to work.
 
+To change the behavior of `chordpro` while exporting, you can use the
+universal argument (`C-u`) with `M-x chordpro`.  You can also
+customize `chordpro-export-default-switches` to set the default export
+options when running `M-x chordpro-export`.  For example, you can
+change its value to `%i --output=%o --config=modern3` to export with
+the `modern3` style.
+
 ### Live export
 
 This hook runs `chordpro-export` each time you save the buffer:
@@ -120,6 +127,8 @@ changes:
 
 ### 2.7.0-pre
 
+- Add `chordpro-export-default-switches` customization option.  Thanks
+  to Laurie Savage for the suggestion.
 - Add `chordpro-chord-list` (bound by default to `C-c C-m`),
   `chordpro-chord-list-save`, and `chordpro-chord-list-yank`.  Thanks to Johan Vromans for the suggestion.
 - Fix `chordpro-environment-directives` when used noninteractively.
