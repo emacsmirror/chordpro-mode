@@ -122,6 +122,7 @@ changes:
 
 - Add `chordpro-chord-list` (bound by default to `C-c C-m`),
   `chordpro-chord-list-save`, and `chordpro-chord-list-yank`.  Thanks to Johan Vromans for the suggestion.
+- Fix `chordpro-environment-directives` when used noninteractively.
 
 ### 2.6.0 [2025-04-10]
 

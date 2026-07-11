@@ -293,7 +293,7 @@ insert the first chord."
 When region is active, inserted directive wraps region."
   (interactive (list (use-region-beginning) (use-region-end)))
   (let ((directive (completing-read "Enter directive: " chordpro-environment-directives)))
-    (if (use-region-p)
+    (if (and start end)
         (with-undo-amalgamate
           (goto-char end)
           (insert (format "{end_of_%s}\n" directive))
