@@ -134,6 +134,7 @@ changes:
 - Fix `chordpro-environment-directives` when used noninteractively.
 - Fix bug in `chordpro-a2crd` which led to unexpected results when
   combining prefix argument with selecting a region.
+- Added `test/chordpro-mode-test.el` with test for `chordpro-a2crd` bug.
 
 ### 2.6.0 [2025-04-10]
 
