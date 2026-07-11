@@ -264,7 +264,7 @@ insert the first chord."
   (pcase arg
     (1 (chordpro-chord-list-yank nil))
     (0 (chordpro-chord-list-yank 0))
-    (_ (chordpro-chords-list-save))))
+    (_ (chordpro-chord-list-save))))
 
 ;;;;; Inserting directives
 
