@@ -7,8 +7,28 @@ format](https://www.chordpro.org/chordpro/chordpro-introduction/).
 
 ## Installation
 
-Clone this repository, then manually install `chordpro-mode` with `M-x
-package-install-file`.
+### MELPA
+
+Ensure you have initialized to MELPA archives:
+
+```
+(add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/"))
+```
+
+Then run `M-x package-refresh-contents` then `M-x package-install RET chordpro-mode`.
+
+### Package-VC
+
+```
+(package-vc-install
+ '(chordpro-mode
+   :url "https://git.sr.ht/~breatheoutbreathein/chordpro-mode.el"))
+```
+
+### Manual installation
+
+`git clone` this repository, then manually install `chordpro-mode.el`
+with `M-x package-install-file`.
 
 ## Usage
 
